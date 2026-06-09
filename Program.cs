@@ -25,21 +25,43 @@ class Program
 
         while (true)
         {
-            Console.WriteLine("\n=== Cinema Management System ===");
+            Console.WriteLine("\n=== ABSOLUTE CINEMA ===");
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine();
             Console.WriteLine("1. Movies");
+            Console.ResetColor();
+            Console.ForegroundColor= ConsoleColor.Blue;
             Console.WriteLine("2. Halls");
+            Console.ResetColor();
+            Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("3. Showtimes");
+            Console.ResetColor();
+            Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine("4. Tickets");
+            Console.ResetColor();
+            Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("0. Exit");
+            Console.ResetColor();
+            Console.ForegroundColor = ConsoleColor.Green;
             Console.Write("Choose: ");
+            Console.ResetColor();
 
             switch (Console.ReadLine())
             {
-                case "1": MoviesMenu(); break;
-                case "2": HallsMenu(); break;
-                case "3": ShowtimesMenu(); break;
-                case "4": TicketsMenu(); break;
-                case "0": return;
+                case "1": 
+                    MoviesMenu();
+                    break;
+                case "2": 
+                    HallsMenu(); 
+                    break;
+                case "3": 
+                    ShowtimesMenu(); 
+                    break;
+                case "4": 
+                    TicketsMenu(); 
+                    break;
+                case "0": 
+                    return;
                 default: Console.WriteLine("Invalid option."); break;
             }
         }
@@ -47,14 +69,29 @@ class Program
 
     static void MoviesMenu()
     {
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("\n=== Movies ===");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("1. Add movie");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Blue;
         Console.WriteLine("2. Remove movie");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.White;
         Console.WriteLine("3. Show all");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Cyan;
         Console.WriteLine("4. Filter by genre");
+        Console.ResetColor();
+        Console.ForegroundColor= ConsoleColor.Magenta;
         Console.WriteLine("5. Filter by rating");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
         Console.WriteLine("6. Top 3 by rating");
+        Console.ForegroundColor = ConsoleColor.DarkGreen;
         Console.WriteLine("0. Back to main menu");
+        Console.ResetColor();
         Console.Write("Choose: ");
 
         switch (Console.ReadLine())
@@ -126,11 +163,21 @@ class Program
 
     static void HallsMenu()
     {
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("\n=== Halls ===");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("1. Add hall");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Blue;
         Console.WriteLine("2. Remove hall");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Cyan;
         Console.WriteLine("3. Show all");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Magenta;
         Console.WriteLine("0. Back to main menu");
+        Console.ResetColor();
         Console.Write("Choose: ");
 
         switch (Console.ReadLine())
@@ -175,14 +222,30 @@ class Program
 
     static void ShowtimesMenu()
     {
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("\n=== Showtimes ===");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("1. Add showtime");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Blue;
         Console.WriteLine("2. Remove showtime");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Cyan;
         Console.WriteLine("3. Show all");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Magenta;
         Console.WriteLine("4. Show by movie");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.DarkYellow;
         Console.WriteLine("5. Show today");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.White;
         Console.WriteLine("6. Show free seats");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.DarkGreen;
         Console.WriteLine("0. Back to main menu");
+        Console.ResetColor();
         Console.Write("Choose: ");
 
         switch (Console.ReadLine())
@@ -214,7 +277,7 @@ class Program
                 }
 
                 Console.Write("Price: ");
-                if (!decimal.TryParse(Console.ReadLine(), out decimal price))
+                if (!int.TryParse(Console.ReadLine(), out int price))
                 {
                     Console.WriteLine("Invalid price.");
                     break;
@@ -274,12 +337,24 @@ class Program
 
     static void TicketsMenu()
     {
+        Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine("\n=== Tickets ===");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("1. Buy ticket");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Blue;
         Console.WriteLine("2. Cancel ticket");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Cyan;
         Console.WriteLine("3. Show by buyer");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.Magenta;
         Console.WriteLine("4. Show sold count");
+        Console.ResetColor();
+        Console.ForegroundColor = ConsoleColor.DarkGreen;
         Console.WriteLine("0. Back to main menu");
+        Console.ResetColor();
         Console.Write("Choose: ");
 
         switch (Console.ReadLine())
@@ -316,14 +391,23 @@ class Program
 
 
             case "2":
-                Console.Write("Ticket ID: ");
-                if (!int.TryParse(Console.ReadLine(), out int ticketId))
-                {
-                    Console.WriteLine("Invalid ID.");
-                    break;
-                }
-                ticketService.Cancel(ticketId);
-                Log($"Ticket cancelled: ID {ticketId}");
+                Console.Write("Buyer name: ");
+                string cancelBuyer = Console.ReadLine();
+
+                var buyerTickets = ticketService.GetByBuyer(cancelBuyer);
+                if (buyerTickets.Count == 0) { Console.WriteLine("No tickets found."); Console.ReadKey(); break; }
+
+                Console.WriteLine();
+                foreach (var t in buyerTickets)
+                    Console.WriteLine($"  [{t.Id}] {t.Showtime.Movie.Title} | Seat: {t.SeatNumber} | {t.Showtime.StartTime}");
+
+                Console.WriteLine();
+                Console.Write("Ticket IDs to cancel (e.g. 1 2 3): ");
+                string idsInput = Console.ReadLine();
+
+                ticketService.CancelMultiple(idsInput);
+                Log($"Tickets cancelled: {idsInput}");
+                Console.ReadKey();
                 break;
 
             case "3":

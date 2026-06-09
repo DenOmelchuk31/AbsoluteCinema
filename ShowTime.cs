@@ -4,9 +4,9 @@ public class Showtime
     public Movie Movie { get; set; }
     public Hall Hall { get; set; }
     public DateTime StartTime { get; set; }
-    public decimal Price { get; set; }
+    public int Price { get; set; }
 
-    public Showtime(int id, Movie movie, Hall hall, DateTime startTime, decimal price)
+    public Showtime(int id, Movie movie, Hall hall, DateTime startTime, int price)
     {
         Id = id;
         Movie = movie;

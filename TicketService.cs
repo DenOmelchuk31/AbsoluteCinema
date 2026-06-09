@@ -93,6 +93,11 @@ public class TicketService
         return allGood;
     }
 
+    public List<Ticket> GetByBuyer(string buyerName)
+    {
+        return _tickets.Where(t => t.BuyerName.ToLower() == buyerName.ToLower()).ToList();
+    }
+
     public void BuyMultiple(Showtime showtime, List<int> seats, string buyerName)
     {
         foreach (var seatNumber in seats)
@@ -102,17 +107,35 @@ public class TicketService
         Console.WriteLine($"{seats.Count} ticket(s) purchased.");
     }
 
-    public void Cancel(int id)
+    public void CancelMultiple(string idsInput)
     {
-        var ticket = _tickets.FirstOrDefault(t => t.Id == id);
-        if (ticket == null) 
-        { 
-            Console.WriteLine("Ticket not found.");
-            return;
+        var parts = idsInput.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        int cancelled = 0;
+
+        foreach (var part in parts)
+        {
+            if (!int.TryParse(part, out int id))
+            {
+                Console.WriteLine($"Invalid ID: {part}");
+                continue;
+            }
+
+            var ticket = _tickets.FirstOrDefault(t => t.Id == id);
+            if (ticket == null) 
+            { 
+                Console.WriteLine($"Ticket {id} not found.");
+                continue; 
+            }
+
+            _tickets.Remove(ticket);
+            cancelled++;
         }
-        _tickets.Remove(ticket);
-        Save();
-        Console.WriteLine("Ticket cancelled.");
+
+        if (cancelled > 0)
+        {
+            Save();
+            Console.WriteLine($"{cancelled} ticket(s) cancelled.");
+        }
     }
 
     public void ShowByBuyer(string buyerName)

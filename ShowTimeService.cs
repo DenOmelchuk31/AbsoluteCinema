@@ -10,7 +10,7 @@ public class ShowtimeData
     public int MovieId { get; set; }
     public int HallId { get; set; }
     public DateTime StartTime { get; set; }
-    public decimal Price { get; set; }
+    public int Price { get; set; }
 }
 
 public class ShowtimeService
@@ -58,7 +58,7 @@ public class ShowtimeService
         }
     }
 
-    public void Add(Movie movie, Hall hall, DateTime startTime, decimal price)
+    public void Add(Movie movie, Hall hall, DateTime startTime, int price)
     {
         _showtimes.Add(new Showtime(_nextId++, movie, hall, startTime, price));
         Save();
