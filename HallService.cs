@@ -4,13 +4,25 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-public class HallService
+public class HallService : IHallRepository
 {
+    private static HallService _instance;
+
+    public static HallService Instance
+    {
+        get
+        {
+            if (_instance == null)
+                _instance = new HallService();
+            return _instance;
+        }
+    }
+
     private List<Hall> _halls = new();
     private int _nextId = 1;
     private string _filePath = "halls.json";
 
-    public HallService()
+    private HallService()
     {
         Load();
     }
@@ -46,11 +58,7 @@ public class HallService
     public void Remove(int id)
     {
         var hall = _halls.FirstOrDefault(h => h.Id == id);
-        if (hall == null) 
-        { 
-            Console.WriteLine("Hall not found.");
-            return; 
-        }
+        if (hall == null) { Console.WriteLine("Hall not found."); return; }
         _halls.Remove(hall);
 
         for (int i = 0; i < _halls.Count; i++)
@@ -63,11 +71,7 @@ public class HallService
 
     public void ShowAll()
     {
-        if (_halls.Count == 0)
-        { 
-            Console.WriteLine("No halls.");
-            return; 
-        }
+        if (_halls.Count == 0) { Console.WriteLine("No halls."); return; }
         foreach (var h in _halls) Console.WriteLine(h);
     }
 

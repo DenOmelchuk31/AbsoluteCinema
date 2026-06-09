@@ -4,13 +4,25 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-public class MovieService
+public class MovieService : IMovieRepository
 {
+    private static MovieService _instance;
+
+    public static MovieService Instance
+    {
+        get
+        {
+            if (_instance == null)
+                _instance = new MovieService();
+            return _instance;
+        }
+    }
+
     private List<Movie> _movies = new();
     private int _nextId = 1;
     private string _filePath = "movies.json";
 
-    public MovieService()
+    private MovieService()
     {
         Load();
     }
@@ -46,11 +58,7 @@ public class MovieService
     public void Remove(int id)
     {
         var movie = _movies.FirstOrDefault(m => m.Id == id);
-        if (movie == null) 
-        { 
-            Console.WriteLine("Movie not found."); 
-            return; 
-        }
+        if (movie == null) { Console.WriteLine("Movie not found."); return; }
         _movies.Remove(movie);
 
         for (int i = 0; i < _movies.Count; i++)
@@ -63,11 +71,7 @@ public class MovieService
 
     public void ShowAll()
     {
-        if (_movies.Count == 0) 
-        { 
-            Console.WriteLine("No movies.");
-            return; 
-        }
+        if (_movies.Count == 0) { Console.WriteLine("No movies."); return; }
         foreach (var m in _movies) Console.WriteLine(m);
     }
 

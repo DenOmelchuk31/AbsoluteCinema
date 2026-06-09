@@ -12,5 +12,5 @@ public class Hall
     }
 
     public override string ToString() =>
-        $"[{Id}] {Name} | Seats: {SeatsCount}";
+        $"[{Id}] {Name,-20} | Seats: {SeatsCount}";
 }

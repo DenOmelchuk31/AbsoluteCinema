@@ -12,11 +12,25 @@ public class TicketData
     public string BuyerName { get; set; }
 }
 
-public class TicketService
+public class TicketService : ITicketRepository
 {
+    private static TicketService _instance;
+
+    public static TicketService Instance
+    {
+        get
+        {
+            if (_instance == null)
+                _instance = new TicketService();
+            return _instance;
+        }
+    }
+
     private List<Ticket> _tickets = new();
     private int _nextId = 1;
     private string _filePath = "tickets.json";
+
+    private TicketService() { }
 
     public void Load(ShowtimeService showtimeService)
     {
@@ -30,9 +44,7 @@ public class TicketService
             foreach (var d in data)
             {
                 var showtime = showtimeService.GetById(d.ShowtimeId);
-                if (showtime == null) 
-                    continue;
-
+                if (showtime == null) continue;
                 _tickets.Add(new Ticket(d.Id, showtime, d.SeatNumber, d.BuyerName));
             }
         }
@@ -72,30 +84,15 @@ public class TicketService
             }
 
             bool taken = _tickets.Any(t => t.Showtime.Id == showtime.Id && t.SeatNumber == seatNumber);
-            if (taken) 
-            { 
-                Console.WriteLine($"Seat {seatNumber} is already taken."); 
-                allGood = false;
-                continue;
-            }
+            if (taken) { Console.WriteLine($"Seat {seatNumber} is already taken."); allGood = false; continue; }
 
             bool validSeat = seatNumber >= 1 && seatNumber <= showtime.Hall.SeatsCount;
-            if (!validSeat) 
-            { 
-                Console.WriteLine($"Seat {seatNumber} is invalid.");
-                allGood = false;
-                continue;
-            }
+            if (!validSeat) { Console.WriteLine($"Seat {seatNumber} is invalid."); allGood = false; continue; }
 
             validSeats.Add(seatNumber);
         }
 
         return allGood;
-    }
-
-    public List<Ticket> GetByBuyer(string buyerName)
-    {
-        return _tickets.Where(t => t.BuyerName.ToLower() == buyerName.ToLower()).ToList();
     }
 
     public void BuyMultiple(Showtime showtime, List<int> seats, string buyerName)
@@ -121,11 +118,7 @@ public class TicketService
             }
 
             var ticket = _tickets.FirstOrDefault(t => t.Id == id);
-            if (ticket == null) 
-            { 
-                Console.WriteLine($"Ticket {id} not found.");
-                continue; 
-            }
+            if (ticket == null) { Console.WriteLine($"Ticket {id} not found."); continue; }
 
             _tickets.Remove(ticket);
             cancelled++;
@@ -141,11 +134,7 @@ public class TicketService
     public void ShowByBuyer(string buyerName)
     {
         var result = _tickets.Where(t => t.BuyerName.ToLower() == buyerName.ToLower());
-        if (!result.Any()) 
-        { 
-            Console.WriteLine("No tickets found.");
-            return; 
-        }
+        if (!result.Any()) { Console.WriteLine("No tickets found."); return; }
         foreach (var t in result) Console.WriteLine(t);
     }
 
@@ -153,6 +142,11 @@ public class TicketService
     {
         int count = _tickets.Count(t => t.Showtime.Id == showtimeId);
         Console.WriteLine($"Tickets sold: {count}");
+    }
+
+    public List<Ticket> GetByBuyer(string buyerName)
+    {
+        return _tickets.Where(t => t.BuyerName.ToLower() == buyerName.ToLower()).ToList();
     }
 
     public List<Ticket> GetAll() => _tickets;

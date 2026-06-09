@@ -16,5 +16,5 @@ public class Showtime
     }
 
     public override string ToString() =>
-        $"[{Id}] {Movie.Title} | {Hall.Name} | {StartTime} | Price: {Price}";
+        $"[{Id}] {Movie.Title,-30} | {Hall.Name,-20} | {StartTime} | Price: {Price}";
 }

@@ -13,11 +13,25 @@ public class ShowtimeData
     public int Price { get; set; }
 }
 
-public class ShowtimeService
+public class ShowtimeService : IShowtimeRepository
 {
+    private static ShowtimeService _instance;
+
+    public static ShowtimeService Instance
+    {
+        get
+        {
+            if (_instance == null)
+                _instance = new ShowtimeService();
+            return _instance;
+        }
+    }
+
     private List<Showtime> _showtimes = new();
     private int _nextId = 1;
     private string _filePath = "showtimes.json";
+
+    private ShowtimeService() { }
 
     public void Load(MovieService movieService, HallService hallService)
     {
@@ -33,7 +47,6 @@ public class ShowtimeService
                 var movie = movieService.GetById(d.MovieId);
                 var hall = hallService.GetById(d.HallId);
                 if (movie == null || hall == null) continue;
-
                 _showtimes.Add(new Showtime(d.Id, movie, hall, d.StartTime, d.Price));
             }
         }
@@ -68,11 +81,7 @@ public class ShowtimeService
     public void Remove(int id)
     {
         var showtime = _showtimes.FirstOrDefault(s => s.Id == id);
-        if (showtime == null)
-        { 
-            Console.WriteLine("Showtime not found.");
-            return;
-        }
+        if (showtime == null) { Console.WriteLine("Showtime not found."); return; }
         _showtimes.Remove(showtime);
 
         for (int i = 0; i < _showtimes.Count; i++)
@@ -85,11 +94,7 @@ public class ShowtimeService
 
     public void ShowAll()
     {
-        if (_showtimes.Count == 0) 
-        {
-            Console.WriteLine("No showtimes.");
-            return;
-        }
+        if (_showtimes.Count == 0) { Console.WriteLine("No showtimes."); return; }
         foreach (var s in _showtimes) Console.WriteLine(s);
     }
 
@@ -102,22 +107,14 @@ public class ShowtimeService
     public void ShowToday()
     {
         var result = _showtimes.Where(s => s.StartTime.Date == DateTime.Today);
-        if (!result.Any())
-        { 
-            Console.WriteLine("No showtimes today.");
-            return; 
-        }
+        if (!result.Any()) { Console.WriteLine("No showtimes today."); return; }
         foreach (var s in result) Console.WriteLine(s);
     }
 
     public void ShowFreeSeats(int showtimeId, List<Ticket> tickets)
     {
         var showtime = GetById(showtimeId);
-        if (showtime == null)
-        { 
-            Console.WriteLine("Showtime not found.");
-            return; 
-        }
+        if (showtime == null) { Console.WriteLine("Showtime not found."); return; }
 
         var taken = tickets
             .Where(t => t.Showtime.Id == showtimeId)

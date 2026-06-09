@@ -14,5 +14,5 @@ public class Ticket
     }
 
     public override string ToString() =>
-        $"[{Id}] {Showtime.Movie.Title} | Seat: {SeatNumber} | Buyer: {BuyerName}";
+        $"[{Id}] {Showtime.Movie.Title,-30} | Seat: {SeatNumber,3} | Buyer: {BuyerName}";
 }
